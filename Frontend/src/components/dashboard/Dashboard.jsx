@@ -4,6 +4,7 @@ import { Sparkline } from './Sparkline'
 import { InsightsPanel } from './InsightsPanel'
 import { NotificationBell } from './NotificationBell'
 import { PrivacyInspectorModal } from './PrivacyInspectorModal'
+import { SettingsPanel } from './SettingsPanel'
 import { downloadICS } from '../../utils/icsExport'
 
 /* ─── Cycle Phase Data ─── */
@@ -397,67 +398,85 @@ export default function Dashboard() {
           </div>
         </header>
 
-        <div className="dash-grid">
-          {/* Cycle Wheel */}
-          <div className="dash-card-cycle">
-            <div className="glass-card">
-              <h3 className="dash-card-title">Cycle Phase</h3>
-              <CycleWheel activePhase={activePhase} onPhaseClick={setActivePhase} />
-              <div className="phase-metrics">
-                <div className="phase-metric">
-                  <span className="metric-label">Energy</span>
-                  <div className="metric-bar">
-                    <div className="metric-fill" style={{ width: `${energyAnim}%`, background: PHASES[activePhase].color }} />
+        {activeNav === 'settings' ? (
+          <SettingsPanel
+            activePhaseName={PHASES[activePhase].name}
+            phaseColor={PHASES[activePhase].color}
+            onOpenPrivacyInspector={() => setIsPrivacyModalOpen(true)}
+          />
+        ) : (
+          <div className="dash-grid">
+            {/* Cycle Wheel */}
+            {(activeNav === 'overview' || activeNav === 'cycle') && (
+              <div className="dash-card-cycle">
+                <div className="glass-card">
+                  <h3 className="dash-card-title">Cycle Phase</h3>
+                  <CycleWheel activePhase={activePhase} onPhaseClick={setActivePhase} />
+                  <div className="phase-metrics">
+                    <div className="phase-metric">
+                      <span className="metric-label">Energy</span>
+                      <div className="metric-bar">
+                        <div className="metric-fill" style={{ width: `${energyAnim}%`, background: PHASES[activePhase].color }} />
+                      </div>
+                      <span className="metric-value">{energyAnim}%</span>
+                    </div>
+                    <div className="phase-metric">
+                      <span className="metric-label">Focus</span>
+                      <div className="metric-bar">
+                        <div className="metric-fill" style={{ width: `${focusAnim}%`, background: 'var(--accent-violet)' }} />
+                      </div>
+                      <span className="metric-value">{focusAnim}%</span>
+                    </div>
+                    <div className="phase-metric">
+                      <span className="metric-label">Creativity</span>
+                      <div className="metric-bar">
+                        <div className="metric-fill" style={{ width: `${creativityAnim}%`, background: 'var(--accent-cyan)' }} />
+                      </div>
+                      <span className="metric-value">{creativityAnim}%</span>
+                    </div>
                   </div>
-                  <span className="metric-value">{energyAnim}%</span>
-                </div>
-                <div className="phase-metric">
-                  <span className="metric-label">Focus</span>
-                  <div className="metric-bar">
-                    <div className="metric-fill" style={{ width: `${focusAnim}%`, background: 'var(--accent-violet)' }} />
-                  </div>
-                  <span className="metric-value">{focusAnim}%</span>
-                </div>
-                <div className="phase-metric">
-                  <span className="metric-label">Creativity</span>
-                  <div className="metric-bar">
-                    <div className="metric-fill" style={{ width: `${creativityAnim}%`, background: 'var(--accent-cyan)' }} />
-                  </div>
-                  <span className="metric-value">{creativityAnim}%</span>
                 </div>
               </div>
-            </div>
-          </div>
+            )}
 
-          {/* Biomarker Gauges */}
-          <div className="dash-card-biomarkers">
-            <h3 className="dash-card-title">Biomarkers</h3>
-            <div className="biomarker-grid">
-              {biomarkers.map((b, i) => (
-                <GaugeCard key={i} {...b} />
-              ))}
-            </div>
-          </div>
+            {/* Biomarker Gauges */}
+            {(activeNav === 'overview' || activeNav === 'cycle' || activeNav === 'insights') && (
+              <div className="dash-card-biomarkers">
+                <h3 className="dash-card-title">Biomarkers</h3>
+                <div className="biomarker-grid">
+                  {biomarkers.map((b, i) => (
+                    <GaugeCard key={i} {...b} />
+                  ))}
+                </div>
+              </div>
+            )}
 
-          {/* AI Insights Panel */}
-          <div className="dash-card-insights">
-            <InsightsPanel
-              activePhase={activePhase}
-              phaseColor={PHASES[activePhase].color}
-              onOpenPrivacyInspector={() => setIsPrivacyModalOpen(true)}
-            />
-          </div>
+            {/* AI Insights Panel */}
+            {(activeNav === 'overview' || activeNav === 'insights') && (
+              <div className="dash-card-insights">
+                <InsightsPanel
+                  activePhase={activePhase}
+                  phaseColor={PHASES[activePhase].color}
+                  onOpenPrivacyInspector={() => setIsPrivacyModalOpen(true)}
+                />
+              </div>
+            )}
 
-          {/* Cognitive Heatmap */}
-          <div className="dash-card-heatmap">
-            <CognitiveHeatmap activePhase={activePhase} />
-          </div>
+            {/* Cognitive Heatmap */}
+            {(activeNav === 'overview' || activeNav === 'schedule') && (
+              <div className="dash-card-heatmap">
+                <CognitiveHeatmap activePhase={activePhase} />
+              </div>
+            )}
 
-          {/* Smart Schedule */}
-          <div className="dash-card-schedule">
-            <SmartSchedule activePhase={activePhase} />
+            {/* Smart Schedule */}
+            {(activeNav === 'overview' || activeNav === 'schedule') && (
+              <div className="dash-card-schedule">
+                <SmartSchedule activePhase={activePhase} />
+              </div>
+            )}
           </div>
-        </div>
+        )}
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
@@ -467,6 +486,7 @@ export default function Dashboard() {
           { id: 'cycle', icon: '🔄', label: 'Cycle' },
           { id: 'schedule', icon: '📅', label: 'Schedule' },
           { id: 'insights', icon: '💡', label: 'Insights' },
+          { id: 'settings', icon: '⚙️', label: 'Settings' },
         ].map(item => (
           <button
             key={item.id}
