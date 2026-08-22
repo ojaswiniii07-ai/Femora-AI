@@ -159,8 +159,8 @@ export function Hero() {
           </div>
           <div className="hero-stat-divider" />
           <div className="hero-stat">
-            <span className="hero-stat-value">100%</span>
-            <span className="hero-stat-label">On-Device Privacy</span>
+            <span className="hero-stat-value">92%</span>
+            <span className="hero-stat-label">On-Device Accuracy</span>
           </div>
         </div>
       </div>
