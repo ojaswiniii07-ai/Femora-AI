@@ -1,0 +1,10 @@
+# Exclude ALL dataset CSVs (download from PhysioNet)
+01_raw_data/
+02_cleaned_data/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+.env
