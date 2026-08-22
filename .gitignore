@@ -2,9 +2,41 @@
 01_raw_data/
 02_cleaned_data/
 
-# Python cache
+# Python cache & compiled files
 __pycache__/
-*.pyc
-*.pyo
+*.py[cod]
+*$py.class
+*.so
 .DS_Store
+
+# Environments & Configs
 .env
+.env.*
+!.env.example
+venv/
+.venv/
+ENV/
+env/
+
+# IDEs and Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node & Build artifacts
+node_modules/
+dist/
+build/
+*.egg-info/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Data & Models
+/data/*
+!/data/.gitkeep
+/models/*
+!/models/.gitkeep

@@ -100,23 +100,27 @@ Femora AI's baseline engine, biomarker range modeling, and ML predictions are gr
 
 ## 📂 Repository Structure
 
-```
+```text
 Femora AI/
-├── 03_scripts/
+├── app/                                      ← FastAPI Backend Service
+│   ├── main.py                               ← API entry point & routing
+│   ├── models.py                             ← Pydantic schemas
+│   └── services.py                           ← Inference & cryptography services
+├── 03_scripts/                               ← ML Training Pipeline
 │   ├── 01_preprocessing.py                   ← Data cleaning pipeline
 │   ├── 02_train_test_split.py                ← Stratified 80/20 train/test split
 │   ├── 03_train_rf_models.py                 ← Random Forest baselines
 │   ├── 04_train_compare_models.py            ← LR + XGBoost + LightGBM comparison
 │   └── 05_menopause_leadership_predictor.py   ← Menopause age & LPI calendar generator
-├── 04_models/
+├── 04_models/                                ← Serialized Model Weights
 │   ├── perimenopause_xgboost.joblib          ← ✅ Best perimenopause model (AUC 0.971)
 │   ├── cognitive_load_lightgbm.joblib        ← ✅ Best cognitive load model (AUC 0.997)
 │   └── *.joblib                              ← Trained model artifacts
-├── 05_outputs/
+├── 05_outputs/                               ← Predictions & Charts
 │   ├── menopause_age_predictions.csv         ← Subject age predictions & 95% CI
 │   ├── leadership_calendar.csv               ← Day-by-day LPI scores
 │   └── *.png                                 ← Evaluation charts & heatmaps
-├── Frontend/
+├── Frontend/                                 ← React 19 + Vite Frontend App
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── dashboard/
@@ -147,7 +151,13 @@ npm run dev
 ```
 Open `http://localhost:5173/` in your browser.
 
-### 2. Run ML Training Pipeline (Python)
+### 2. Launch FastAPI Backend Service
+```bash
+uvicorn app.main:app --reload --port 8000
+```
+Interactive Swagger Docs: [http://localhost:8000/docs](http://localhost:8000/docs)
+
+### 3. Run ML Training Pipeline (Python)
 ```bash
 pip install pandas numpy scikit-learn xgboost lightgbm joblib matplotlib seaborn
 python 03_scripts/01_preprocessing.py
