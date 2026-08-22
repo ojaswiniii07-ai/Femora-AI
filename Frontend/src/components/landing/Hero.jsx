@@ -164,11 +164,6 @@ export function Hero() {
           </div>
         </div>
       </div>
-
-      <div className="hero-scroll-indicator">
-        <div className="scroll-line" />
-        <span>Scroll to explore</span>
-      </div>
     </section>
   )
 }
