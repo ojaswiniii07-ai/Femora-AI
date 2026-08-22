@@ -64,6 +64,20 @@ From raw biometric signal to boardroom-ready insight — a four-layer zero-knowl
 
 ---
 
+## 🔬 Dataset & Scientific Validation
+
+Femora AI's baseline engine, biomarker range modeling, and cycle simulator algorithms are grounded in empirical clinical data from the **mcPHASES** dataset:
+
+- **Dataset Source**: [mcPHASES: A Dataset of Physiological, Hormonal, and Self-reported Events and Symptoms for Menstrual Health Tracking with Wearables](https://physionet.org/content/mcphases/1.0.0/) (PhysioNet v1.0.0, DOI: [10.13026/zx6a-2c81](https://doi.org/10.13026/zx6a-2c81))
+- **Authors**: Blue Lin, Jin Yi Li, Kaavya Kalani, Khai Truong, Alex Mariakakis (University of Toronto)
+- **Data Modalities & Ingestion**:
+  - **Hormonal Biomarkers**: Salivary and urinary assays tracking Estrogen, Progesterone, LH, and FSH curves across full menstrual cycles.
+  - **Physiological Sensor Telemetry**: Continuous wearable sensing for Heart Rate Variability (HRV ms), skin and core body temperature fluctuations, and resting heart rate.
+  - **Sleep Architecture & Behavioral Metrics**: Sleep stage breakdown (Deep, REM, Light), sleep fragmentation, and motor/typing speed cadence.
+- **Role in Femora AI**: The mcPHASES dataset is utilized to calibrate the AI Twin's neuro-endocrine baseline algorithms, define realistic target physiological ranges across the 4 infradian phases, and power the interactive biomarker telemetry engine.
+
+---
+
 ## ✨ Features & Flagship Engines
 
 ### 1. 🧠 Cognitive Dynamic Load Scheduling

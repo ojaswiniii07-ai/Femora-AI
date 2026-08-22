@@ -49,6 +49,13 @@ This repository subfolder contains the single-page web application built using *
 
 ---
 
+## 📊 Dataset Reference
+
+The neuro-endocrine telemetry models, cycle phase thresholds, and biomarker simulation data presented in the frontend components are powered by clinical data from:
+- **[mcPHASES Dataset on PhysioNet](https://physionet.org/content/mcphases/1.0.0/)** (v1.0.0, DOI: [10.13026/zx6a-2c81](https://doi.org/10.13026/zx6a-2c81)) by Lin et al. (University of Toronto).
+
+---
+
 ## 📖 Main Documentation
 
 For complete architectural details, zero-knowledge privacy guarantees, problem background, and enterprise vision, visit the [Root README](../README.md).
