@@ -1,0 +1,5 @@
+model,accuracy,f1_weighted,f1_macro,roc_auc,cv_f1_mean,cv_f1_std
+Random Forest,0.9108,0.9136,0.7813,0.9294,0.9244,0.0164
+Logistic Regression,0.8648,0.8774,0.7148,0.8717,0.8593,0.0139
+XGBoost,0.947,0.9423,0.8369,0.9707,0.9459,0.0117
+LightGBM,0.9443,0.9415,0.8395,0.9676,0.9492,0.0119

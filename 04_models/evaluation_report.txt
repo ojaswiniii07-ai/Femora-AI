@@ -1,0 +1,110 @@
+============================================================
+  MCPhases – Random Forest Training Pipeline
+============================================================
+
+[1/5] Loading & merging training data…
+  Merged train shape: (4527, 127)
+
+[2/5] Loading & merging test data…
+  Merged test shape : (1132, 127)
+
+[3/5] Engineering labels…
+  Perimenopause Risk dist (train):
+perimenopause_risk
+0    4069
+1     458
+  Cognitive Load dist (train):
+cognitive_load
+0    2192
+1    1565
+2     770
+
+[4/5] Training Model 1 – Perimenopause Risk Predictor…
+
+────────────────────────────────────────────────────────────
+  Training: Perimenopause Risk RF
+  X_train shape: (4527, 123)  |  classes: [np.int64(0), np.int64(1)]
+  Class distribution:
+perimenopause_risk
+0    4069
+1     458
+  Best params  : {'max_depth': 10, 'min_samples_split': 5, 'n_estimators': 300}
+  Best CV F1   : 0.9430
+
+════════════════════════════════════════════════════════════
+  EVALUATION: Perimenopause Risk Predictor
+════════════════════════════════════════════════════════════
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+    Low Risk       0.96      0.94      0.95      1011
+   High Risk       0.57      0.66      0.61       121
+
+    accuracy                           0.91      1132
+   macro avg       0.77      0.80      0.78      1132
+weighted avg       0.92      0.91      0.91      1132
+
+  ROC-AUC (weighted OvR): 0.9294
+  5-fold CV F1 (test set): 0.9244 ± 0.0164
+
+  Top-10 features:
+          feature  importance
+               lh    0.330073
+              age    0.082480
+         estrogen    0.077357
+fatigue_Very High    0.032841
+           hrv_lf    0.026708
+           hrv_hf    0.025517
+        hrv_rmssd    0.022743
+              pdg    0.019365
+     hrv_coverage    0.018738
+       am_lightly    0.017724
+
+  ✅ Saved → models/perimenopause_rf_model.joblib
+
+[5/5] Training Model 2 – Cognitive Dynamic Load Scheduler…
+
+────────────────────────────────────────────────────────────
+  Training: Cognitive Load RF
+  X_train shape: (4527, 123)  |  classes: [np.int64(0), np.int64(1), np.int64(2)]
+  Class distribution:
+cognitive_load
+0    2192
+1    1565
+2     770
+  Best params  : {'max_depth': None, 'min_samples_split': 5, 'n_estimators': 300}
+  Best CV F1   : 0.9396
+
+════════════════════════════════════════════════════════════
+  EVALUATION: Cognitive Dynamic Load Scheduler
+════════════════════════════════════════════════════════════
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+         Low       0.98      0.98      0.98       541
+      Medium       0.93      0.96      0.94       363
+        High       0.99      0.94      0.96       228
+
+    accuracy                           0.96      1132
+   macro avg       0.97      0.96      0.96      1132
+weighted avg       0.96      0.96      0.96      1132
+
+  ROC-AUC (weighted OvR): 0.9957
+  5-fold CV F1 (test set): 0.9249 ± 0.0229
+
+  Top-10 features:
+         feature  importance
+ phase_Fertility    0.193434
+    phase_Luteal    0.071666
+sl_overall_score    0.069353
+ phase_Menstrual    0.060822
+phase_Follicular    0.057854
+ sl_restlessness    0.040616
+       hrv_rmssd    0.035429
+     stress_High    0.034476
+          hrv_hf    0.029502
+              lh    0.027503
+
+  ✅ Saved → models/cognitive_load_rf_model.joblib

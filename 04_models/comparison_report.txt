@@ -1,0 +1,203 @@
+============================================================
+  MCPhases – Multi-Model Comparison Pipeline
+  Models: Logistic Regression | XGBoost | LightGBM
+  (+ Random Forest loaded from previous run)
+============================================================
+
+[1/4] Loading & merging data…
+  Train: (4527, 129)  |  Test: (1132, 129)
+
+============================================================
+  TASK 1: Perimenopause Risk Predictor
+============================================================
+
+  [RF Baseline – loaded from previous run]
+
+[2/4] Training new models for Perimenopause Risk…
+
+  ┌────────────────────────────────────────────────────────┐
+  │  Logistic Regression                                   │
+  └────────────────────────────────────────────────────────┘
+  Best params : {'clf__C': 0.1, 'clf__solver': 'lbfgs'}
+  Best CV F1  : 0.8559
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+    Low Risk       0.96      0.89      0.92      1011
+   High Risk       0.42      0.65      0.51       121
+
+    accuracy                           0.86      1132
+   macro avg       0.69      0.77      0.71      1132
+weighted avg       0.90      0.86      0.88      1132
+
+  Accuracy        : 0.8648
+  Weighted F1     : 0.8774
+  Macro F1        : 0.7148
+  ROC-AUC         : 0.8717
+  5-fold CV F1    : 0.8593 ± 0.0139
+
+  ┌────────────────────────────────────────────────────────┐
+  │  XGBoost                                               │
+  └────────────────────────────────────────────────────────┘
+  Best params : {'clf__learning_rate': 0.1, 'clf__max_depth': 8, 'clf__n_estimators': 300}
+  Best CV F1  : 0.9724
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+    Low Risk       0.95      0.99      0.97      1011
+   High Risk       0.88      0.59      0.70       121
+
+    accuracy                           0.95      1132
+   macro avg       0.91      0.79      0.84      1132
+weighted avg       0.94      0.95      0.94      1132
+
+  Accuracy        : 0.9470
+  Weighted F1     : 0.9423
+  Macro F1        : 0.8369
+  ROC-AUC         : 0.9707
+  5-fold CV F1    : 0.9459 ± 0.0117
+
+  ┌────────────────────────────────────────────────────────┐
+  │  LightGBM                                              │
+  └────────────────────────────────────────────────────────┘
+  Best params : {'clf__learning_rate': 0.1, 'clf__max_depth': 5, 'clf__n_estimators': 300}
+  Best CV F1  : 0.9743
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+    Low Risk       0.96      0.98      0.97      1011
+   High Risk       0.80      0.64      0.71       121
+
+    accuracy                           0.94      1132
+   macro avg       0.88      0.81      0.84      1132
+weighted avg       0.94      0.94      0.94      1132
+
+  Accuracy        : 0.9443
+  Weighted F1     : 0.9415
+  Macro F1        : 0.8395
+  ROC-AUC         : 0.9676
+  5-fold CV F1    : 0.9492 ± 0.0119
+
+
+  ── Perimenopause Risk: Full Comparison ──
+              model  accuracy  f1_weighted  f1_macro  roc_auc  cv_f1_mean  cv_f1_std
+      Random Forest    0.9108       0.9136    0.7813   0.9294      0.9244     0.0164
+Logistic Regression    0.8648       0.8774    0.7148   0.8717      0.8593     0.0139
+            XGBoost    0.9470       0.9423    0.8369   0.9707      0.9459     0.0117
+           LightGBM    0.9443       0.9415    0.8395   0.9676      0.9492     0.0119
+  Comparison chart → models/comparison_perimenopause.png
+
+
+============================================================
+  TASK 2: Cognitive Dynamic Load Scheduler
+============================================================
+
+  [RF Baseline – loaded from previous run]
+
+[3/4] Training new models for Cognitive Load…
+
+  ┌────────────────────────────────────────────────────────┐
+  │  Logistic Regression                                   │
+  └────────────────────────────────────────────────────────┘
+  Best params : {'clf__C': 10.0, 'clf__solver': 'lbfgs'}
+  Best CV F1  : 0.9120
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+         Low       0.97      0.96      0.96       541
+      Medium       0.93      0.93      0.93       363
+        High       0.97      0.99      0.98       228
+
+    accuracy                           0.95      1132
+   macro avg       0.95      0.96      0.96      1132
+weighted avg       0.96      0.95      0.95      1132
+
+  Accuracy        : 0.9549
+  Weighted F1     : 0.9550
+  Macro F1        : 0.9567
+  ROC-AUC         : 0.9914
+  5-fold CV F1    : 0.9205 ± 0.0081
+
+  ┌────────────────────────────────────────────────────────┐
+  │  XGBoost                                               │
+  └────────────────────────────────────────────────────────┘
+  Best params : {'clf__learning_rate': 0.1, 'clf__max_depth': 4, 'clf__n_estimators': 300}
+  Best CV F1  : 0.9852
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+         Low       1.00      0.97      0.98       541
+      Medium       0.95      0.98      0.97       363
+        High       0.97      1.00      0.98       228
+
+    accuracy                           0.98      1132
+   macro avg       0.98      0.98      0.98      1132
+weighted avg       0.98      0.98      0.98      1132
+
+  Accuracy        : 0.9788
+  Weighted F1     : 0.9789
+  Macro F1        : 0.9788
+  ROC-AUC         : 0.9953
+  5-fold CV F1    : 0.9708 ± 0.0181
+
+  ┌────────────────────────────────────────────────────────┐
+  │  LightGBM                                              │
+  └────────────────────────────────────────────────────────┘
+  Best params : {'clf__learning_rate': 0.05, 'clf__max_depth': 10, 'clf__n_estimators': 300}
+  Best CV F1  : 0.9843
+
+  Classification Report:
+              precision    recall  f1-score   support
+
+         Low       1.00      0.97      0.99       541
+      Medium       0.96      0.98      0.97       363
+        High       0.97      1.00      0.98       228
+
+    accuracy                           0.98      1132
+   macro avg       0.98      0.98      0.98      1132
+weighted avg       0.98      0.98      0.98      1132
+
+  Accuracy        : 0.9797
+  Weighted F1     : 0.9797
+  Macro F1        : 0.9791
+  ROC-AUC         : 0.9969
+  5-fold CV F1    : 0.9689 ± 0.0198
+
+
+  ── Cognitive Load: Full Comparison ──
+              model  accuracy  f1_weighted  f1_macro  roc_auc  cv_f1_mean  cv_f1_std
+      Random Forest    0.9638       0.9639    0.9618   0.9957      0.9249     0.0229
+Logistic Regression    0.9549       0.9550    0.9567   0.9914      0.9205     0.0081
+            XGBoost    0.9788       0.9789    0.9788   0.9953      0.9708     0.0181
+           LightGBM    0.9797       0.9797    0.9791   0.9969      0.9689     0.0198
+  Comparison chart → models/comparison_cognitive_load.png
+
+
+============================================================
+  GRAND SUMMARY
+============================================================
+
+  Perimenopause Risk:
+              model  accuracy  f1_weighted  f1_macro  roc_auc  cv_f1_mean  cv_f1_std
+      Random Forest    0.9108       0.9136    0.7813   0.9294      0.9244     0.0164
+Logistic Regression    0.8648       0.8774    0.7148   0.8717      0.8593     0.0139
+            XGBoost    0.9470       0.9423    0.8369   0.9707      0.9459     0.0117
+           LightGBM    0.9443       0.9415    0.8395   0.9676      0.9492     0.0119
+
+  Cognitive Load:
+              model  accuracy  f1_weighted  f1_macro  roc_auc  cv_f1_mean  cv_f1_std
+      Random Forest    0.9638       0.9639    0.9618   0.9957      0.9249     0.0229
+Logistic Regression    0.9549       0.9550    0.9567   0.9914      0.9205     0.0081
+            XGBoost    0.9788       0.9789    0.9788   0.9953      0.9708     0.0181
+           LightGBM    0.9797       0.9797    0.9791   0.9969      0.9689     0.0198
+
+  🏆 Best model – Perimenopause Risk  : XGBoost  (ROC-AUC=0.9707)
+  🏆 Best model – Cognitive Load      : LightGBM  (ROC-AUC=0.9969)
+
+[4/4] Generating radar comparison chart…
+  Radar chart → models/radar_comparison.png
