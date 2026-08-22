@@ -5,6 +5,7 @@ import { InsightsPanel } from './InsightsPanel'
 import { NotificationBell } from './NotificationBell'
 import { PrivacyInspectorModal } from './PrivacyInspectorModal'
 import { SettingsPanel } from './SettingsPanel'
+import { PeriodHistoryModule } from './PeriodHistoryModule'
 import { downloadICS } from '../../utils/icsExport'
 
 /* ─── Cycle Phase Data ─── */
@@ -339,6 +340,7 @@ export default function Dashboard() {
         <nav className="sidebar-nav">
           {[
             { id: 'overview', icon: '📊', label: 'Overview' },
+            { id: 'history', icon: '🩸', label: 'Period History' },
             { id: 'cycle', icon: '🔄', label: 'Cycle Tracking' },
             { id: 'schedule', icon: '📅', label: 'Smart Schedule' },
             { id: 'insights', icon: '💡', label: 'AI Insights' },
@@ -398,7 +400,9 @@ export default function Dashboard() {
           </div>
         </header>
 
-        {activeNav === 'settings' ? (
+        {activeNav === 'history' ? (
+          <PeriodHistoryModule />
+        ) : activeNav === 'settings' ? (
           <SettingsPanel
             activePhaseName={PHASES[activePhase].name}
             phaseColor={PHASES[activePhase].color}
@@ -483,6 +487,7 @@ export default function Dashboard() {
       <nav className="mobile-bottom-nav mobile-only">
         {[
           { id: 'overview', icon: '📊', label: 'Overview' },
+          { id: 'history', icon: '🩸', label: 'History' },
           { id: 'cycle', icon: '🔄', label: 'Cycle' },
           { id: 'schedule', icon: '📅', label: 'Schedule' },
           { id: 'insights', icon: '💡', label: 'Insights' },
