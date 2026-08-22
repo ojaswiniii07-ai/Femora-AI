@@ -1,0 +1,831 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Anany Pratyush\Desktop\Femora-AI
+plugins: anyio-4.14.2
+collecting ... collected 22 items
+
+tests/test_baseline.py::test_single_point_z_score_returns_none PASSED    [  4%]
+tests/test_baseline.py::test_z_score_exact_mathematical_calculation PASSED [  9%]
+tests/test_baseline.py::test_constant_signal_zero_variance_returns_none PASSED [ 13%]
+tests/test_baseline.py::test_infradian_cycle_phase_mapping PASSED        [ 18%]
+tests/test_baseline.py::test_full_30_day_baseline_simulation PASSED      [ 22%]
+tests/test_e2e.py::test_e2e_sync_sanitized_label_privacy PASSED          [ 27%]
+tests/test_e2e.py::test_e2e_calendar_recommendation_label PASSED         [ 31%]
+tests/test_e2e.py::test_e2e_perimenopause_score_privacy PASSED           [ 36%]
+tests/test_engines.py::test_cognitive_scheduler_gru_load_and_predict PASSED [ 40%]
+tests/test_engines.py::test_perimenopause_predictor_lgb_load_and_predict PASSED [ 45%]
+tests/test_enterprise_routes.py::test_sync_wearable_log_sanitized PASSED [ 50%]
+tests/test_enterprise_routes.py::test_calendar_recommendation_negotiations PASSED [ 54%]
+tests/test_enterprise_routes.py::test_perimenopause_score_sanitized PASSED [ 59%]
+tests/test_ingestion.py::test_daily_log_schema_validation PASSED         [ 63%]
+tests/test_ingestion.py::test_invalid_range_schema_validation PASSED     [ 68%]
+tests/test_ingestion.py::test_parse_csv_content PASSED                   [ 72%]
+tests/test_ingestion.py::test_store_upsert_and_retrieval PASSED          [ 77%]
+tests/test_main.py::test_root_endpoint PASSED                            [ 81%]
+Windows fatal exception: access violation
+
+Current thread 0x00002b14 (most recent call first):
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\torch\__init__.py", line 264 in _load_dll_libraries
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\torch\__init__.py", line 288 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 47 in detect_installed_frameworks
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 106 in health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 352 in run_endpoint_function
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 706 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 144 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 158 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 280 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 1281 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 2734 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 670 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\cors.py", line 88 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\errors.py", line 164 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\applications.py", line 96 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\applications.py", line 1163 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 263 in _call_func
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_tasks.py", line 275 in _run_coro
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88 in _run
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999 in _run_once
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678 in run_until_complete
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2481 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 536 in run_blocking_portal
+  File "C:\Program Files\Python312\Lib\threading.py", line 1012 in run
+  File "C:\Program Files\Python312\Lib\threading.py", line 1075 in _bootstrap_inner
+  File "C:\Program Files\Python312\Lib\threading.py", line 1032 in _bootstrap
+
+Thread 0x00002b90 (most recent call first):
+  File "C:\Program Files\Python312\Lib\threading.py", line 355 in wait
+  File "C:\Program Files\Python312\Lib\concurrent\futures\_base.py", line 451 in result
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 338 in call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 351 in handle_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1014 in _send_single_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 979 in _send_handling_redirects
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 942 in _send_handling_auth
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 914 in send
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 825 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 455 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1053 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 483 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\tests\test_main.py", line 24 in test_health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 167 in pytest_pyfunc_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 1707 in runtest
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 184 in pytest_runtest_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 250 in <lambda>
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 361 in from_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 249 in call_and_report
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 139 in runtestprotocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 118 in pytest_runtest_protocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 408 in pytest_runtestloop
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 384 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 330 in wrap_session
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 377 in pytest_cmdline_main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 229 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 253 in _console_main
+  File "c:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Scripts\pytest.exe\__main__.py", line 7 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+Windows fatal exception: access violation
+
+Current thread 0x00002b14 (most recent call first):
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1293 in create_module
+  File "<frozen importlib._bootstrap>", line 813 in module_from_spec
+  File "<frozen importlib._bootstrap>", line 921 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\python\pywrap_tensorflow.py", line 74 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\__init__.py", line 40 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 47 in detect_installed_frameworks
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 106 in health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 352 in run_endpoint_function
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 706 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 144 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 158 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 280 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 1281 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 2734 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 670 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\cors.py", line 88 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\errors.py", line 164 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\applications.py", line 96 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\applications.py", line 1163 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 263 in _call_func
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_tasks.py", line 275 in _run_coro
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88 in _run
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999 in _run_once
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678 in run_until_complete
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2481 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 536 in run_blocking_portal
+  File "C:\Program Files\Python312\Lib\threading.py", line 1012 in run
+  File "C:\Program Files\Python312\Lib\threading.py", line 1075 in _bootstrap_inner
+  File "C:\Program Files\Python312\Lib\threading.py", line 1032 in _bootstrap
+
+Thread 0x00002b90 (most recent call first):
+  File "C:\Program Files\Python312\Lib\threading.py", line 355 in wait
+  File "C:\Program Files\Python312\Lib\concurrent\futures\_base.py", line 451 in result
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 338 in call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 351 in handle_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1014 in _send_single_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 979 in _send_handling_redirects
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 942 in _send_handling_auth
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 914 in send
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 825 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 455 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1053 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 483 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\tests\test_main.py", line 24 in test_health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 167 in pytest_pyfunc_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 1707 in runtest
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 184 in pytest_runtest_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 250 in <lambda>
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 361 in from_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 249 in call_and_report
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 139 in runtestprotocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 118 in pytest_runtest_protocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 408 in pytest_runtestloop
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 384 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 330 in wrap_session
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 377 in pytest_cmdline_main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 229 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 253 in _console_main
+  File "c:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Scripts\pytest.exe\__main__.py", line 7 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+Windows fatal exception: access violation
+
+Current thread 0x00002b14 (most recent call first):
+  File "C:\Program Files\Python312\Lib\ctypes\__init__.py", line 379 in __init__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\python\platform\windows_lib_diagnostics.py", line 156 in diagnose_dll_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\python\platform\windows_lib_diagnostics.py", line 206 in run_diagnosis
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\python\pywrap_tensorflow.py", line 92 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\__init__.py", line 40 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 47 in detect_installed_frameworks
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 106 in health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 352 in run_endpoint_function
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 706 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 144 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 158 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 280 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 1281 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 2734 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 670 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\cors.py", line 88 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\errors.py", line 164 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\applications.py", line 96 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\applications.py", line 1163 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 263 in _call_func
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_tasks.py", line 275 in _run_coro
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88 in _run
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999 in _run_once
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678 in run_until_complete
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2481 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 536 in run_blocking_portal
+  File "C:\Program Files\Python312\Lib\threading.py", line 1012 in run
+  File "C:\Program Files\Python312\Lib\threading.py", line 1075 in _bootstrap_inner
+  File "C:\Program Files\Python312\Lib\threading.py", line 1032 in _bootstrap
+
+Thread 0x00002b90 (most recent call first):
+  File "C:\Program Files\Python312\Lib\threading.py", line 355 in wait
+  File "C:\Program Files\Python312\Lib\concurrent\futures\_base.py", line 451 in result
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 338 in call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 351 in handle_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1014 in _send_single_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 979 in _send_handling_redirects
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 942 in _send_handling_auth
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 914 in send
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 825 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 455 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1053 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 483 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\tests\test_main.py", line 24 in test_health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 167 in pytest_pyfunc_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 1707 in runtest
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 184 in pytest_runtest_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 250 in <lambda>
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 361 in from_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 249 in call_and_report
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 139 in runtestprotocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 118 in pytest_runtest_protocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 408 in pytest_runtestloop
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 384 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 330 in wrap_session
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 377 in pytest_cmdline_main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 229 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 253 in _console_main
+  File "c:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Scripts\pytest.exe\__main__.py", line 7 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+Windows fatal exception: access violation
+
+Current thread 0x00002b14 (most recent call first):
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 1293 in create_module
+  File "<frozen importlib._bootstrap>", line 813 in module_from_spec
+  File "<frozen importlib._bootstrap>", line 921 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\python\pywrap_tensorflow.py", line 74 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\__init__.py", line 40 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\_deps\__init__.py", line 114 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\converters\libsvm\__init__.py", line 7 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\converters\__init__.py", line 7 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\__init__.py", line 124 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 47 in detect_installed_frameworks
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 106 in health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 352 in run_endpoint_function
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 706 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 144 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 158 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 280 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 1281 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 2734 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 670 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\cors.py", line 88 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\errors.py", line 164 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\applications.py", line 96 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\applications.py", line 1163 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 263 in _call_func
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_tasks.py", line 275 in _run_coro
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88 in _run
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999 in _run_once
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678 in run_until_complete
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2481 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 536 in run_blocking_portal
+  File "C:\Program Files\Python312\Lib\threading.py", line 1012 in run
+  File "C:\Program Files\Python312\Lib\threading.py", line 1075 in _bootstrap_inner
+  File "C:\Program Files\Python312\Lib\threading.py", line 1032 in _bootstrap
+
+Thread 0x00002b90 (most recent call first):
+  File "C:\Program Files\Python312\Lib\threading.py", line 355 in wait
+  File "C:\Program Files\Python312\Lib\concurrent\futures\_base.py", line 451 in result
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 338 in call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 351 in handle_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1014 in _send_single_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 979 in _send_handling_redirects
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 942 in _send_handling_auth
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 914 in send
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 825 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 455 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1053 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 483 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\tests\test_main.py", line 24 in test_health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 167 in pytest_pyfunc_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 1707 in runtest
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 184 in pytest_runtest_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 250 in <lambda>
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 361 in from_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 249 in call_and_report
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 139 in runtestprotocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 118 in pytest_runtest_protocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 408 in pytest_runtestloop
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 384 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 330 in wrap_session
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 377 in pytest_cmdline_main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 229 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 253 in _console_main
+  File "c:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Scripts\pytest.exe\__main__.py", line 7 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+Windows fatal exception: access violation
+
+Current thread 0x00002b14 (most recent call first):
+  File "C:\Program Files\Python312\Lib\ctypes\__init__.py", line 379 in __init__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\python\platform\windows_lib_diagnostics.py", line 156 in diagnose_dll_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\python\platform\windows_lib_diagnostics.py", line 206 in run_diagnosis
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\python\pywrap_tensorflow.py", line 92 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\tensorflow\__init__.py", line 40 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\_deps\__init__.py", line 114 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\converters\libsvm\__init__.py", line 7 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\converters\__init__.py", line 7 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\__init__.py", line 124 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 47 in detect_installed_frameworks
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 106 in health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 352 in run_endpoint_function
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 706 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 144 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 158 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 280 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 1281 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 2734 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 670 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\cors.py", line 88 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\errors.py", line 164 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\applications.py", line 96 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\applications.py", line 1163 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 263 in _call_func
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_tasks.py", line 275 in _run_coro
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88 in _run
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999 in _run_once
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678 in run_until_complete
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2481 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 536 in run_blocking_portal
+  File "C:\Program Files\Python312\Lib\threading.py", line 1012 in run
+  File "C:\Program Files\Python312\Lib\threading.py", line 1075 in _bootstrap_inner
+  File "C:\Program Files\Python312\Lib\threading.py", line 1032 in _bootstrap
+
+Thread 0x00002b90 (most recent call first):
+  File "C:\Program Files\Python312\Lib\threading.py", line 355 in wait
+  File "C:\Program Files\Python312\Lib\concurrent\futures\_base.py", line 451 in result
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 338 in call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 351 in handle_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1014 in _send_single_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 979 in _send_handling_redirects
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 942 in _send_handling_auth
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 914 in send
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 825 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 455 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1053 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 483 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\tests\test_main.py", line 24 in test_health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 167 in pytest_pyfunc_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 1707 in runtest
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 184 in pytest_runtest_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 250 in <lambda>
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 361 in from_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 249 in call_and_report
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 139 in runtestprotocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 118 in pytest_runtest_protocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 408 in pytest_runtestloop
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 384 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 330 in wrap_session
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 377 in pytest_cmdline_main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 229 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 253 in _console_main
+  File "c:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Scripts\pytest.exe\__main__.py", line 7 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+Windows fatal exception: access violation
+
+Current thread 0x00002b14 (most recent call first):
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\torch\__init__.py", line 264 in _load_dll_libraries
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\torch\__init__.py", line 288 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\_deps\__init__.py", line 163 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\converters\libsvm\__init__.py", line 7 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\converters\__init__.py", line 7 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1415 in _handle_fromlist
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\coremltools\__init__.py", line 124 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 47 in detect_installed_frameworks
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 106 in health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 352 in run_endpoint_function
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 706 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 144 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 158 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 280 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 1281 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 2734 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 670 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\cors.py", line 88 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\errors.py", line 164 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\applications.py", line 96 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\applications.py", line 1163 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 263 in _call_func
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_tasks.py", line 275 in _run_coro
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88 in _run
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999 in _run_once
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678 in run_until_complete
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2481 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 536 in run_blocking_portal
+  File "C:\Program Files\Python312\Lib\threading.py", line 1012 in run
+  File "C:\Program Files\Python312\Lib\threading.py", line 1075 in _bootstrap_inner
+  File "C:\Program Files\Python312\Lib\threading.py", line 1032 in _bootstrap
+
+Thread 0x00002b90 (most recent call first):
+  File "C:\Program Files\Python312\Lib\threading.py", line 355 in wait
+  File "C:\Program Files\Python312\Lib\concurrent\futures\_base.py", line 451 in result
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 338 in call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 351 in handle_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1014 in _send_single_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 979 in _send_handling_redirects
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 942 in _send_handling_auth
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 914 in send
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 825 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 455 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1053 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 483 in get
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\tests\test_main.py", line 24 in test_health_check
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 167 in pytest_pyfunc_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 1707 in runtest
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 184 in pytest_runtest_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 250 in <lambda>
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 361 in from_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 249 in call_and_report
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 139 in runtestprotocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 118 in pytest_runtest_protocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 408 in pytest_runtestloop
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 384 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 330 in wrap_session
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 377 in pytest_cmdline_main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 229 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 253 in _console_main
+  File "c:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Scripts\pytest.exe\__main__.py", line 7 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+tests/test_main.py::test_health_check PASSED                             [ 86%]
+tests/test_main.py::test_data_summary_endpoint PASSED                    [ 90%]
+Windows fatal exception: access violation
+
+Current thread 0x00001f9c (most recent call first):
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\torch\__init__.py", line 264 in _load_dll_libraries
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\torch\__init__.py", line 288 in <module>
+  File "<frozen importlib._bootstrap>", line 488 in _call_with_frames_removed
+  File "<frozen importlib._bootstrap_external>", line 999 in exec_module
+  File "<frozen importlib._bootstrap>", line 935 in _load_unlocked
+  File "<frozen importlib._bootstrap>", line 1331 in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 1360 in _find_and_load
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\services.py", line 61 in run_inference
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\app\main.py", line 256 in predict
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 352 in run_endpoint_function
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 706 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 144 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 158 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 280 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 1281 in handle
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\routing.py", line 2734 in app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\routing.py", line 670 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\_exception_handler.py", line 42 in wrapped_app
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\cors.py", line 88 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\middleware\errors.py", line 164 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\applications.py", line 96 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\applications.py", line 1163 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 263 in _call_func
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_tasks.py", line 275 in _run_coro
+  File "C:\Program Files\Python312\Lib\asyncio\events.py", line 88 in _run
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 1999 in _run_once
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 645 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\windows_events.py", line 322 in run_forever
+  File "C:\Program Files\Python312\Lib\asyncio\base_events.py", line 678 in run_until_complete
+  File "C:\Program Files\Python312\Lib\asyncio\runners.py", line 118 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2481 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\_core\_eventloop.py", line 83 in run
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 536 in run_blocking_portal
+  File "C:\Program Files\Python312\Lib\threading.py", line 1012 in run
+  File "C:\Program Files\Python312\Lib\threading.py", line 1075 in _bootstrap_inner
+  File "C:\Program Files\Python312\Lib\threading.py", line 1032 in _bootstrap
+
+Thread 0x00002b90 (most recent call first):
+  File "C:\Program Files\Python312\Lib\threading.py", line 355 in wait
+  File "C:\Program Files\Python312\Lib\concurrent\futures\_base.py", line 451 in result
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\anyio\from_thread.py", line 338 in call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 351 in handle_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1014 in _send_single_request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 979 in _send_handling_redirects
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 942 in _send_handling_auth
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 914 in send
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 825 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 455 in request
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\httpx\_client.py", line 1144 in post
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\starlette\testclient.py", line 556 in post
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\tests\test_main.py", line 57 in test_predict_endpoint_torch
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 167 in pytest_pyfunc_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\python.py", line 1707 in runtest
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 184 in pytest_runtest_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 250 in <lambda>
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 361 in from_call
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 249 in call_and_report
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 139 in runtestprotocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\runner.py", line 118 in pytest_runtest_protocol
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 408 in pytest_runtestloop
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 384 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 330 in wrap_session
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\main.py", line 377 in pytest_cmdline_main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_callers.py", line 121 in _multicall
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_manager.py", line 120 in _hookexec
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pluggy\_hooks.py", line 512 in __call__
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 229 in _main
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\_pytest\config\__init__.py", line 253 in _console_main
+  File "c:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Scripts\pytest.exe\__main__.py", line 7 in <module>
+  File "<frozen runpy>", line 88 in _run_code
+  File "<frozen runpy>", line 198 in _run_module_as_main
+tests/test_main.py::test_predict_endpoint_torch PASSED                   [ 95%]
+tests/test_main.py::test_crypto_encryption_and_decryption PASSED         [100%]
+
+============================== warnings summary ===============================
+venv\Lib\site-packages\fastapi\testclient.py:1
+  C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\fastapi\testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+tests/test_e2e.py::test_e2e_sync_sanitized_label_privacy
+tests/test_e2e.py::test_e2e_perimenopause_score_privacy
+tests/test_engines.py::test_cognitive_scheduler_gru_load_and_predict
+tests/test_engines.py::test_perimenopause_predictor_lgb_load_and_predict
+  C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\sklearn\base.py:348: InconsistentVersionWarning: Trying to unpickle estimator SimpleImputer from version 1.7.2 when using version 1.3.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+tests/test_e2e.py::test_e2e_sync_sanitized_label_privacy
+  C:\Program Files\Python312\Lib\pickle.py:1760: UserWarning: [15:24:55] WARNING: C:\actions-runner\_work\xgboost\xgboost\src\gbm\../common/error_msg.h:83: If you are loading a serialized model (like pickle in Python, RDS in R) or
+  configuration generated by an older version of XGBoost, please export the model by calling
+  `Booster.save_model` from that version first, then load it back in current version. See:
+  
+      https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html
+  
+  for more details about differences between saving model and serializing.
+  
+    setstate(state)
+
+tests/test_e2e.py::test_e2e_sync_sanitized_label_privacy
+tests/test_e2e.py::test_e2e_perimenopause_score_privacy
+tests/test_engines.py::test_cognitive_scheduler_gru_load_and_predict
+tests/test_engines.py::test_perimenopause_predictor_lgb_load_and_predict
+  C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\sklearn\base.py:348: InconsistentVersionWarning: Trying to unpickle estimator Pipeline from version 1.7.2 when using version 1.3.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+  https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+    warnings.warn(
+
+tests/test_e2e.py::test_e2e_sync_sanitized_label_privacy
+tests/test_e2e.py::test_e2e_perimenopause_score_privacy
+tests/test_engines.py::test_cognitive_scheduler_gru_load_and_predict
+tests/test_engines.py::test_perimenopause_predictor_lgb_load_and_predict
+tests/test_enterprise_routes.py::test_sync_wearable_log_sanitized
+tests/test_enterprise_routes.py::test_perimenopause_score_sanitized
+  C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\sklearn\impute\_base.py:558: UserWarning: Skipping features without any observed values: ['st_stress_score' 'st_sleep_points' 'st_responsiveness_points'
+   'st_exertion_points']. At least one non-missing value is needed for imputation with strategy='median'.
+    warnings.warn(
+
+tests/test_main.py::test_health_check
+  C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\pydantic\main.py:263: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
+    validated_self = self.__pydantic_validator__.validate_python(data, self_instance=self)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+====================== 22 passed, 17 warnings in 51.42s =======================

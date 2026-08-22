@@ -41,6 +41,7 @@ def compute_baseline(user_id: str, as_of: Optional[date] = None) -> FullBaseline
         If no logs exist for the specified user.
     """
     logs = store.get_user_logs(user_id)
+    logger.warning("DEBUG store modules: store=%s id=%s keys=%s logs_len=%d", store, id(store), store.get_all_user_ids(), len(logs))
     if not logs:
         raise ValueError(f"No logs found for user '{user_id}'. Ingest data first.")
 

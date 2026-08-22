@@ -18,13 +18,12 @@ from app.baseline import zscore, cycle
 from app.engines.scheduler_gru import CognitiveSchedulerGRU, COGNITIVE_WINDOWS
 from app.engines.perimenopause_lgb import PerimenopausePredictorLGB
 import numpy as np
-import torch
 from pathlib import Path
 
 logger = logging.getLogger("femora.api.routes")
 router = APIRouter(prefix="/api/v1", tags=["Enterprise Integration"])
 
-MODELS_DIR = Path(__file__).resolve().parent.parent.parent / "models"
+MODELS_DIR = Path(__file__).resolve().parent.parent.parent / "04_models"
 
 # ── Singleton Model Managers ──────────────────────────────────────────────────
 _gru_model: Optional[CognitiveSchedulerGRU] = None
@@ -32,32 +31,19 @@ _lgb_predictor: Optional[PerimenopausePredictorLGB] = None
 
 
 def get_gru_model() -> CognitiveSchedulerGRU:
-    """Lazy load PyTorch GRU model."""
+    """Lazy load XGBoost scheduler model (wrapped inside CognitiveSchedulerGRU)."""
     global _gru_model
     if _gru_model is None:
-        model = CognitiveSchedulerGRU(input_size=7, hidden_size=64, num_layers=2, num_classes=5)
-        weights_path = MODELS_DIR / "cognitive_scheduler_gru.pt"
-        if weights_path.exists():
-            model.load_state_dict(torch.load(str(weights_path)))
-            logger.info("Loaded PyTorch GRU model weights from %s", weights_path)
-        else:
-            logger.warning("PyTorch GRU weights file not found at %s! Using initialized weights.", weights_path)
-        model.eval()
+        model = CognitiveSchedulerGRU()
         _gru_model = model
     return _gru_model
 
 
 def get_lgb_predictor() -> PerimenopausePredictorLGB:
-    """Lazy load LightGBM predictor."""
+    """Lazy load Perimenopause predictor."""
     global _lgb_predictor
     if _lgb_predictor is None:
         predictor = PerimenopausePredictorLGB()
-        booster_path = MODELS_DIR / "perimenopause_predictor_lgb.txt"
-        if booster_path.exists():
-            predictor.load_model(str(booster_path))
-            logger.info("Loaded LightGBM booster from %s", booster_path)
-        else:
-            logger.warning("LightGBM booster file not found at %s!", booster_path)
         _lgb_predictor = predictor
     return _lgb_predictor
 

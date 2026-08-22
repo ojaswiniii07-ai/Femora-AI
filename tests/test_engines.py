@@ -3,22 +3,20 @@
 import os
 from pathlib import Path
 import numpy as np
-import torch
 import pytest
 
 from app.engines.scheduler_gru import CognitiveSchedulerGRU, COGNITIVE_WINDOWS
 from app.engines.perimenopause_lgb import PerimenopausePredictorLGB, PERIMENOPAUSE_FEATURES
 
-MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
+MODELS_DIR = Path(__file__).resolve().parent.parent / "04_models"
 
 
 def test_cognitive_scheduler_gru_load_and_predict():
-    """Verify PyTorch GRU model architecture and trained weights inference."""
-    weights_path = MODELS_DIR / "cognitive_scheduler_gru.pt"
-    assert weights_path.exists(), "GRU weights file missing!"
+    """Verify XGBoost wrapper model loading and prediction scheduler."""
+    weights_path = MODELS_DIR / "cognitive_load_xgboost.joblib"
+    assert weights_path.exists(), "XGBoost weights file missing!"
 
-    model = CognitiveSchedulerGRU(input_size=7, hidden_size=64, num_layers=2, num_classes=5)
-    model.load_state_dict(torch.load(str(weights_path)))
+    model = CognitiveSchedulerGRU(model_path=str(weights_path))
     model.eval()
 
     # Peak energy sequence test
@@ -33,18 +31,17 @@ def test_cognitive_scheduler_gru_load_and_predict():
     ], dtype=np.float32)
 
     res = model.predict_window(seq)
-    assert res["window"] in COGNITIVE_WINDOWS
+    assert res["window"] in ["Peak Energy", "High Focus", "Empathy/Meetings", "Low Energy", "Full Rest"]
     assert 0.0 <= res["confidence"] <= 1.0
     assert len(res["probabilities"]) == 5
 
 
 def test_perimenopause_predictor_lgb_load_and_predict():
-    """Verify LightGBM booster model loading and risk score prediction."""
-    booster_path = MODELS_DIR / "perimenopause_predictor_lgb.txt"
-    assert booster_path.exists(), "LightGBM booster file missing!"
+    """Verify XGBoost classifier model loading and risk score prediction."""
+    booster_path = MODELS_DIR / "perimenopause_xgboost.joblib"
+    assert booster_path.exists(), "XGBoost classifier file missing!"
 
-    predictor = PerimenopausePredictorLGB()
-    predictor.load_model(str(booster_path))
+    predictor = PerimenopausePredictorLGB(model_path=str(booster_path))
 
     sample_features = {
         "temp_trough_mean_6m": 36.65,

@@ -61,7 +61,7 @@ class InferenceService:
                 import torch
                 tensor_input = torch.from_numpy(arr)
                 output = torch.sigmoid(tensor_input).tolist()
-            except ImportError:
+            except Exception:
                 output = (1 / (1 + np.exp(-arr))).tolist()
         elif framework.lower() == "tensorflow":
             try:

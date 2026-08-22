@@ -1,0 +1,4 @@
+Cog Features: 123
+PM Features: 123
+Cog XGBoost success! Classes: [0 1 2] Probs: [0.00543593 0.8004884  0.19407569]
+PM XGBoost success! Classes: [0 1] Probs: [9.992789e-01 7.210685e-04]

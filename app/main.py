@@ -39,15 +39,24 @@ logger = logging.getLogger("femora")
 
 
 def detect_installed_frameworks() -> Dict[str, str]:
-    """Detect available machine learning and computation frameworks."""
+    """Detect available machine learning and computation frameworks without importing them."""
+    import importlib.util
+    import importlib.metadata
+    
     frameworks: Dict[str, str] = {}
 
     for pkg in ["torch", "tensorflow", "sklearn", "pandas", "numpy", "lightgbm", "coremltools", "cryptography"]:
         try:
-            module = __import__(pkg)
-            version = getattr(module, "__version__", "unknown")
-            frameworks[pkg] = version
-        except ImportError:
+            # check if spec exists without executing/loading the module
+            spec = importlib.util.find_spec(pkg)
+            if spec is not None:
+                try:
+                    frameworks[pkg] = importlib.metadata.version(pkg)
+                except Exception:
+                    frameworks[pkg] = "installed"
+            else:
+                frameworks[pkg] = "not installed"
+        except Exception:
             frameworks[pkg] = "not installed"
 
     return frameworks
@@ -59,6 +68,66 @@ async def lifespan(app: FastAPI):
     logger.info("Initializing Project Femora backend services...")
     installed = detect_installed_frameworks()
     logger.info("Detected environment frameworks: %s", installed)
+
+    # Seed mock data for user "ojaswini" to support frontend demonstration
+    try:
+        from datetime import timedelta
+        # Check if ojaswini already has logs (sanity check)
+        if not store.get_user_logs("ojaswini"):
+            logger.info("Seeding demo user 'ojaswini' with 35 days of biometric history...")
+            today = date.today()
+            for i in range(35, -1, -1):
+                log_date = today - timedelta(days=i)
+                # Simulate a 28-day cycle. Day 0 and day 28 would be menstruation
+                day_of_cycle = i % 28
+                is_period = day_of_cycle < 5
+                is_start = day_of_cycle == 0
+                
+                if day_of_cycle < 5:
+                    energy = 4.0
+                    mood = 5.0
+                    hrv = 45.0
+                    temp = 36.2
+                    severity = 4.0
+                elif day_of_cycle < 14:
+                    energy = 7.0
+                    mood = 7.5
+                    hrv = 60.0
+                    temp = 36.4
+                    severity = 0.0
+                elif day_of_cycle < 17:
+                    energy = 9.0
+                    mood = 8.5
+                    hrv = 65.0
+                    temp = 36.6
+                    severity = 0.0
+                else:
+                    energy = 5.5
+                    mood = 6.0
+                    hrv = 52.0
+                    temp = 36.8
+                    severity = 1.0
+
+                log = DailyLog(
+                    user_id="ojaswini",
+                    date=log_date,
+                    energy_level=energy,
+                    mood_score=mood,
+                    sleep_hours=7.5,
+                    symptom_severity=severity,
+                    hrv_rmssd=hrv,
+                    deep_sleep_pct=22.0,
+                    rem_sleep_pct=21.0,
+                    temp_trough_c=temp,
+                    speech_cadence_wpm=155.0,
+                    flow_intensity=2 if is_period else None,
+                    is_period_start=is_start,
+                    notes=f"Demo seeded log for day {i}."
+                )
+                store.append_log(log)
+    except Exception as exc:
+        logger.error("Failed to seed demo user 'ojaswini': %s", exc)
+
     yield
     logger.info("Shutting down Project Femora backend services...")
 

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\scripts\train_engines.py", line 34, in <module>
+    import torch
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\torch\__init__.py", line 288, in <module>
+    _load_dll_libraries()
+  File "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\torch\__init__.py", line 271, in _load_dll_libraries
+    raise err
+OSError: [WinError 1114] A dynamic link library (DLL) initialization routine failed. Error loading "C:\Users\Anany Pratyush\Desktop\Femora-AI\venv\Lib\site-packages\torch\lib\c10.dll" or one of its dependencies.

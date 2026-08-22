@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { useAnimatedNumber } from '../../hooks/useAnimatedNumber'
 import { Sparkline } from './Sparkline'
 import { InsightsPanel } from './InsightsPanel'
@@ -90,7 +90,7 @@ function CycleWheel({ activePhase, onPhaseClick }) {
 }
 
 /* ─── Animated Gauge Component ─── */
-function GaugeCard({ label, value, unit, icon, color, trend, sparkData }) {
+function GaugeCard({ label, value, unit, icon, color, trend, sparkData, displayValue }) {
   const animatedVal = useAnimatedNumber(value, 600)
   const circumference = 2 * Math.PI * 36
   const offset = circumference - (animatedVal / 100) * circumference
@@ -100,8 +100,8 @@ function GaugeCard({ label, value, unit, icon, color, trend, sparkData }) {
       <div className="gauge-header">
         <span className="gauge-icon">{icon}</span>
         <span className="gauge-label">{label}</span>
-        <span className={`gauge-trend ${trend > 0 ? 'up' : 'down'}`}>
-          {trend > 0 ? '↑' : '↓'} {Math.abs(trend)}%
+        <span className={`gauge-trend ${trend >= 0 ? 'up' : 'down'}`}>
+          {trend >= 0 ? '↑' : '↓'} {Math.abs(trend)}%
         </span>
       </div>
       <div className="gauge-visual">
@@ -118,7 +118,7 @@ function GaugeCard({ label, value, unit, icon, color, trend, sparkData }) {
             className="gauge-progress"
           />
           <text x="40" y="37" textAnchor="middle" fill="var(--text-primary)" fontSize="16" fontWeight="700" fontFamily="var(--font-heading)">
-            {unit === 'bpm' || unit === '°F' || unit === 'ms' ? Math.round(animatedVal * (unit === '°F' ? 0.987 : 1.5) + (unit === '°F' ? 97 : unit === 'bpm' ? 50 : 20)) : animatedVal}
+            {displayValue !== undefined ? displayValue : (unit === 'bpm' || unit === '°F' || unit === 'ms' ? Math.round(animatedVal * (unit === '°F' ? 0.987 : 1.5) + (unit === '°F' ? 97 : unit === 'bpm' ? 50 : 20)) : animatedVal)}
           </text>
           <text x="40" y="50" textAnchor="middle" fill="var(--text-muted)" fontSize="9" fontFamily="var(--font-body)">
             {unit}
@@ -308,16 +308,106 @@ export default function Dashboard() {
   const [activePhase, setActivePhase] = useState(1)
   const [activeNav, setActiveNav] = useState('overview')
   const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false)
+  const [baselineData, setBaselineData] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
+
+  useEffect(() => {
+    let active = true
+    fetch('http://127.0.0.1:8000/api/v1/users/ojaswini/baseline')
+      .then(res => {
+        if (!res.ok) throw new Error('Failed to load baseline metrics')
+        return res.json()
+      })
+      .then(resData => {
+        if (active) {
+          setBaselineData(resData)
+          setLoading(false)
+
+          // Map cycle phase string to the target PHASES index
+          const phaseStr = resData.current_cycle?.phase
+          if (phaseStr) {
+            const phaseMap = {
+              menstrual: 0,
+              follicular: 1,
+              ovulatory: 2,
+              luteal: 3
+            }
+            const mappedIndex = phaseMap[phaseStr]
+            if (mappedIndex !== undefined) {
+              setActivePhase(mappedIndex)
+            }
+          }
+        }
+      })
+      .catch(err => {
+        console.error('Error fetching baseline:', err)
+        if (active) {
+          setError(err.message)
+          setLoading(false)
+        }
+      })
+    return () => {
+      active = false
+    }
+  }, [])
+
+  const getMetricData = (metricKey, fallbackValue, fallbackSparkData, parser = (v) => v) => {
+    if (!baselineData || !baselineData.baseline?.metrics?.[metricKey]) {
+      return { value: fallbackValue, sparkData: fallbackSparkData, displayValue: undefined, trend: 0 }
+    }
+    const metricObj = baselineData.baseline.metrics[metricKey]
+    const points = metricObj.points || []
+    if (points.length === 0) {
+      return { value: fallbackValue, sparkData: fallbackSparkData, displayValue: undefined, trend: 0 }
+    }
+    const latestRaw = points[points.length - 1].raw_value
+    const parsedValue = parser(latestRaw)
+    const sparkPoints = points.slice(-7).map(pt => parser(pt.raw_value))
+
+    let trend = 0
+    if (points.length >= 2) {
+      const prevRaw = points[points.length - 2].raw_value
+      if (prevRaw > 0) {
+        trend = Math.round(((latestRaw - prevRaw) / prevRaw) * 100)
+      }
+    }
+
+    let pctValue = latestRaw
+    if (metricKey === 'sleep_hours') {
+      pctValue = (latestRaw / 12) * 100
+    } else if (metricKey === 'temp_trough_c') {
+      const tempF = (latestRaw * 9 / 5) + 32
+      pctValue = ((tempF - 95) / 5) * 100
+    } else if (metricKey === 'speech_cadence_wpm') {
+      pctValue = (latestRaw / 200) * 100
+    } else if (metricKey === 'hrv_rmssd') {
+      pctValue = (latestRaw / 100) * 100
+    }
+    pctValue = Math.max(0, Math.min(100, pctValue))
+
+    return {
+      value: pctValue,
+      sparkData: sparkPoints,
+      displayValue: parsedValue,
+      trend: trend
+    }
+  }
+
+  const hrvData = getMetricData('hrv_rmssd', PHASES[activePhase].focus, [42, 45, 52, 58, 65, 68, PHASES[activePhase].focus], v => Math.round(v))
+  const sleepData = getMetricData('sleep_hours', PHASES[activePhase].energy, [60, 65, 62, 70, 78, 82, PHASES[activePhase].energy], v => Number(v.toFixed(1)))
+  const tempData = getMetricData('temp_trough_c', PHASES[activePhase].creativity, [97.8, 98.1, 98.0, 98.4, 98.6, 98.5, 98.2], v => Number(((v * 9 / 5) + 32).toFixed(1)))
+  const speechData = getMetricData('speech_cadence_wpm', PHASES[activePhase].energy, [120, 125, 130, 138, 145, 142, 148], v => Math.round(v))
 
   const energyAnim = useAnimatedNumber(PHASES[activePhase].energy, 600)
   const focusAnim = useAnimatedNumber(PHASES[activePhase].focus, 600)
   const creativityAnim = useAnimatedNumber(PHASES[activePhase].creativity, 600)
 
   const biomarkers = [
-    { label: 'Heart Rate Variability', value: PHASES[activePhase].focus, unit: 'ms', icon: '💓', color: '#e91e8c', trend: activePhase === 2 ? 12 : -3, sparkData: [42, 45, 52, 58, 65, 68, PHASES[activePhase].focus] },
-    { label: 'Sleep Quality', value: PHASES[activePhase].energy, unit: 'score', icon: '😴', color: '#a855f7', trend: activePhase === 1 ? 8 : -5, sparkData: [60, 65, 62, 70, 78, 82, PHASES[activePhase].energy] },
-    { label: 'Core Temperature', value: PHASES[activePhase].creativity, unit: '°F', icon: '🌡️', color: '#22d3ee', trend: activePhase === 3 ? 2 : -1, sparkData: [97.8, 98.1, 98.0, 98.4, 98.6, 98.5, 98.2] },
-    { label: 'Speed Cadence', value: PHASES[activePhase].energy, unit: 'wpm', icon: '🗣️', color: '#34d399', trend: activePhase === 2 ? 15 : -7, sparkData: [120, 125, 130, 138, 145, 142, 148] },
+    { label: 'Heart Rate Variability', value: hrvData.value, unit: 'ms', icon: '💓', color: '#e91e8c', trend: hrvData.trend, sparkData: hrvData.sparkData, displayValue: hrvData.displayValue },
+    { label: 'Sleep Quality', value: sleepData.value, unit: 'hrs', icon: '😴', color: '#a855f7', trend: sleepData.trend, sparkData: sleepData.sparkData, displayValue: sleepData.displayValue },
+    { label: 'Core Temperature', value: tempData.value, unit: '°F', icon: '🌡️', color: '#22d3ee', trend: tempData.trend, sparkData: tempData.sparkData, displayValue: tempData.displayValue },
+    { label: 'Speed Cadence', value: speechData.value, unit: 'wpm', icon: '🗣️', color: '#34d399', trend: speechData.trend, sparkData: speechData.sparkData, displayValue: speechData.displayValue },
   ]
 
   return (
