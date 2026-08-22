@@ -108,9 +108,15 @@ Tracks multi-year longitudinal biomarker trends (HRV variance, sleep fragmentati
 ### 6. 🤖 AI Neuro-Twin Advisor & Enterprise Integrations
 - **Contextual Daily Insights**: Personalized actionable guidance based on current infradian phase and live biomarkers.
 - **Hormonal Impact Analysis**: Explains exact biological mechanisms behind current focus levels.
-- **One-Click Sync**: Direct buttons to *"Sync Focus Mode to Slack"* and *"Calendar Dynamic Reschedule"*.
+- **📅 Functional iCal (`.ics`) Export**: One-click download of `.ics` calendar files mapping phase-aligned focus blocks straight into Google Calendar, Apple Calendar, or Outlook.
+- **💬 Simulated Slack Sync**: Direct team status tag export.
 
-### 7. 🔔 Zero-Knowledge Notification Center
+### 7. 🛡️ Zero-Knowledge Privacy Inspector Modal
+- **Side-by-Side Verification**: Real-time modal comparing on-device private vault storage (raw HRV, core temp, sleep architecture) vs outgoing enterprise availability payload (e.g. `DEEP_FOCUS_WINDOW`).
+- **Interactive Proof Generator**: Runs live cryptographic verification polynomial checks with instant zero-leakage confirmation.
+- **ZKP Audit Trail**: Displays cryptographic timestamps and hash verification history.
+
+### 8. 🔔 Zero-Knowledge Notification Center
 - **Categorized Alerts**: Filter by `All`, `Phase Transition`, `Biomarker Alert`, and `Privacy Log`.
 - **ZKP Audit Hashes**: View verification hashes for zero-knowledge privacy enforcement.
 - **Unread Badge Counter**: Interactive read/unread state management with notification drawer.

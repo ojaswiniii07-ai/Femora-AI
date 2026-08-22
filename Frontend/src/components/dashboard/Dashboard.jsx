@@ -3,6 +3,8 @@ import { useAnimatedNumber } from '../../hooks/useAnimatedNumber'
 import { Sparkline } from './Sparkline'
 import { InsightsPanel } from './InsightsPanel'
 import { NotificationBell } from './NotificationBell'
+import { PrivacyInspectorModal } from './PrivacyInspectorModal'
+import { downloadICS } from '../../utils/icsExport'
 
 /* ─── Cycle Phase Data ─── */
 const PHASES = [
@@ -228,6 +230,8 @@ function CognitiveHeatmap({ activePhase }) {
 
 /* ─── Smart Schedule ─── */
 function SmartSchedule({ activePhase }) {
+  const [downloaded, setDownloaded] = useState(false)
+
   const schedules = [
     [
       { time: '9:00 AM', task: 'Journaling & Planning', type: 'rest', label: 'Low Stress' },
@@ -262,13 +266,24 @@ function SmartSchedule({ activePhase }) {
     rest: 'var(--accent-rose)',
   }
 
+  const handleExport = () => {
+    downloadICS(PHASES[activePhase].name, schedules[activePhase])
+    setDownloaded(true)
+    setTimeout(() => setDownloaded(false), 2500)
+  }
+
   return (
     <div className="glass-card schedule-card">
       <div className="schedule-header">
-        <h3>Smart Schedule</h3>
-        <span className="schedule-phase" style={{ color: PHASES[activePhase].color }}>
-          {PHASES[activePhase].icon} {PHASES[activePhase].name} Phase
-        </span>
+        <div>
+          <h3>Smart Schedule</h3>
+          <span className="schedule-phase" style={{ color: PHASES[activePhase].color }}>
+            {PHASES[activePhase].icon} {PHASES[activePhase].name} Phase Focus
+          </span>
+        </div>
+        <button className="btn-sm-primary schedule-export-btn" onClick={handleExport}>
+          {downloaded ? '✓ iCal Exported' : '📅 Export .ics'}
+        </button>
       </div>
       <div className="schedule-items">
         {schedules[activePhase].map((item, i) => (
@@ -290,6 +305,7 @@ function SmartSchedule({ activePhase }) {
 export default function Dashboard() {
   const [activePhase, setActivePhase] = useState(1)
   const [activeNav, setActiveNav] = useState('overview')
+  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState(false)
 
   const energyAnim = useAnimatedNumber(PHASES[activePhase].energy, 600)
   const focusAnim = useAnimatedNumber(PHASES[activePhase].focus, 600)
@@ -367,6 +383,11 @@ export default function Dashboard() {
           </div>
 
           <div className="dash-header-actions">
+            <button className="dash-privacy-btn" onClick={() => setIsPrivacyModalOpen(true)} title="Inspect Zero-Knowledge Privacy Shield">
+              <span>🛡️</span>
+              <span className="desktop-only">ZK Shield</span>
+            </button>
+
             <NotificationBell activePhaseName={PHASES[activePhase].name} />
 
             <div className="dash-header-badge" style={{ background: `${PHASES[activePhase].color}15`, borderColor: `${PHASES[activePhase].color}40` }}>
@@ -420,7 +441,11 @@ export default function Dashboard() {
 
           {/* AI Insights Panel */}
           <div className="dash-card-insights">
-            <InsightsPanel activePhase={activePhase} phaseColor={PHASES[activePhase].color} />
+            <InsightsPanel
+              activePhase={activePhase}
+              phaseColor={PHASES[activePhase].color}
+              onOpenPrivacyInspector={() => setIsPrivacyModalOpen(true)}
+            />
           </div>
 
           {/* Cognitive Heatmap */}
@@ -453,6 +478,13 @@ export default function Dashboard() {
           </button>
         ))}
       </nav>
+
+      {/* Zero-Knowledge Privacy Inspector Modal */}
+      <PrivacyInspectorModal
+        isOpen={isPrivacyModalOpen}
+        onClose={() => setIsPrivacyModalOpen(false)}
+        activePhaseName={PHASES[activePhase].name}
+      />
     </div>
   )
 }
