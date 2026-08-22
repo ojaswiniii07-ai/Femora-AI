@@ -7,6 +7,7 @@ import { PrivacyInspectorModal } from './PrivacyInspectorModal'
 import { SettingsPanel } from './SettingsPanel'
 import { PeriodHistoryModule } from './PeriodHistoryModule'
 import { downloadICS } from '../../utils/icsExport'
+import { MLPredictorPanel } from './MLPredictorPanel'
 
 /* ─── Cycle Phase Data ─── */
 const PHASES = [
@@ -434,6 +435,7 @@ export default function Dashboard() {
             { id: 'cycle', icon: '🔄', label: 'Cycle Tracking' },
             { id: 'schedule', icon: '📅', label: 'Smart Schedule' },
             { id: 'insights', icon: '💡', label: 'AI Insights' },
+            { id: 'predictions', icon: '🔮', label: 'ML Predictions' },
             { id: 'settings', icon: '⚙️', label: 'Settings' },
           ].map(item => (
             <button
@@ -497,6 +499,11 @@ export default function Dashboard() {
             activePhaseName={PHASES[activePhase].name}
             phaseColor={PHASES[activePhase].color}
             onOpenPrivacyInspector={() => setIsPrivacyModalOpen(true)}
+          />
+        ) : activeNav === 'predictions' ? (
+          <MLPredictorPanel
+            activePhaseName={PHASES[activePhase].name}
+            phaseColor={PHASES[activePhase].color}
           />
         ) : (
           <div className="dash-grid">
@@ -581,6 +588,7 @@ export default function Dashboard() {
           { id: 'cycle', icon: '🔄', label: 'Cycle' },
           { id: 'schedule', icon: '📅', label: 'Schedule' },
           { id: 'insights', icon: '💡', label: 'Insights' },
+          { id: 'predictions', icon: '🔮', label: 'ML Predict' },
           { id: 'settings', icon: '⚙️', label: 'Settings' },
         ].map(item => (
           <button

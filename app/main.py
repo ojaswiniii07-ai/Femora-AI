@@ -11,6 +11,7 @@ import logging
 from typing import Dict, List, Optional
 from fastapi import FastAPI, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
+from pydantic import BaseModel, Field
 
 from app.models import (
     HealthResponse,
@@ -350,4 +351,144 @@ async def encrypt_data(payload: EncryptRequest) -> EncryptResponse:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Encryption failed: {str(exc)}",
+        ) from exc
+
+
+# ── Interactive ML Inference Endpoint ──────────────────────────────────────────
+
+class InteractivePredictionRequest(BaseModel):
+    model_name: str = Field(..., description="Target model: 'perimenopause' or 'cognitive'")
+    age: float = Field(default=42.0, description="Age input for perimenopause model")
+    hrv: float = Field(default=50.0, description="HRV raw or base value")
+    sleep_hours: float = Field(default=7.0, description="Sleep duration in hours")
+    energy: float = Field(default=5.0, description="Energy level score (1.0 to 10.0)")
+    symptom_severity: float = Field(default=2.0, description="Symptom severity score (0.0 to 10.0)")
+    phase: str = Field(default="follicular", description="Cycle phase string")
+
+
+class InteractivePredictionResponse(BaseModel):
+    model_name: str
+    prediction_label: str
+    confidence: float
+    probabilities: List[float]
+    execution_time_ms: float
+    framework: str
+
+
+@app.post(
+    "/api/v1/predict/interactive",
+    response_model=InteractivePredictionResponse,
+    status_code=status.HTTP_200_OK,
+    tags=["Inference"],
+)
+async def predict_interactive(payload: InteractivePredictionRequest) -> InteractivePredictionResponse:
+    """Run model inference across the custom trained XGBoost or LightGBM models."""
+    import time
+    start_time = time.perf_counter()
+    try:
+        if payload.model_name.lower() == "perimenopause":
+            from app.api.routes import get_lgb_predictor
+            predictor = get_lgb_predictor()
+
+            # Derive all 8 perimenopause features dynamically from user inputs
+            # Baseline temp rises with age and symptom burden
+            temp_mean = 36.3 + (payload.age - 30) * 0.008 + payload.symptom_severity * 0.02
+            # Temp variability rises with symptom severity (more irregular = higher std)
+            temp_std = 0.1 + payload.symptom_severity * 0.06
+            # Luteal shift — estimated from energy drop (low energy → bigger shift)
+            luteal_shift = 0.15 + (10.0 - payload.energy) * 0.025
+            # HRV drop: lower HRV vs expected mean for age signals higher drop
+            expected_hrv = 75.0 - (payload.age - 20) * 0.7
+            hrv_drop = max(0.0, min(45.0, (expected_hrv - payload.hrv) / expected_hrv * 100.0))
+            # Cycle length variability: higher symptoms → more irregular cycles
+            cycle_std = 0.5 + payload.symptom_severity * 0.6
+
+            features = {
+                "temp_trough_mean_6m": round(temp_mean, 4),
+                "temp_trough_std_6m": round(temp_std, 4),
+                "temp_luteal_shift_delta": round(luteal_shift, 4),
+                "hrv_rmssd_mean_6m": float(payload.hrv),
+                "hrv_drop_pct": round(hrv_drop, 4),
+                "cycle_length_std_6m": round(cycle_std, 4),
+                "symptom_severity_mean_6m": float(payload.symptom_severity),
+                "age_proxy": float(payload.age),
+            }
+            res = predictor.predict_transition_risk(features)
+            prob = float(res["transition_probability"])
+            elapsed = (time.perf_counter() - start_time) * 1000.0
+
+            # confidence = model certainty in its prediction (NOT the risk score)
+            # max(prob, 1-prob) → always 0.5–1.0, shows how decisive the model is
+            model_certainty = round(max(prob, 1.0 - prob), 4)
+
+            return InteractivePredictionResponse(
+                model_name="Perimenopause Risk Predictor",
+                prediction_label=f"{res['risk_category']} ({round(prob * 100, 1)}% risk score)",
+                confidence=model_certainty,
+                probabilities=[round(1.0 - prob, 4), prob],
+                execution_time_ms=round(elapsed, 3),
+                framework="XGBoost (Joblib)"
+            )
+            
+        elif payload.model_name.lower() == "cognitive":
+            from app.api.routes import get_gru_model
+            import math
+            gru = get_gru_model()
+
+            # Z-score normalise user inputs using population means/stds
+            hrv_z      = (payload.hrv - 50.0) / 15.0
+            sleep_z    = (payload.sleep_hours - 7.0) / 1.0
+            energy_z   = (payload.energy - 5.0) / 2.0
+            symptom_z  = (payload.symptom_severity - 2.0) / 2.0
+
+            # Phase-based deep/REM sleep offsets
+            phase_offsets = {
+                "menstrual":  ("deep", -0.4, "rem", 0.2),
+                "follicular": ("deep",  0.2, "rem", 0.3),
+                "ovulatory":  ("deep",  0.5, "rem", 0.4),
+                "luteal":     ("deep",  0.1, "rem", -0.3),
+            }
+            _, deep_offset, _, rem_offset = phase_offsets.get(
+                payload.phase.lower(), ("deep", 0.0, "rem", 0.0)
+            )
+
+            # Build a realistic 7-day sequence with natural day-to-day variation
+            # Days ramp toward the current state — earlier days are slightly lower
+            seq_data = []
+            for day_idx in range(7):
+                # Linear ramp: older days (index 0) regress toward neutral
+                ramp = (day_idx + 1) / 7.0
+                # Add small sinusoidal variation to prevent identical days
+                jitter = math.sin(day_idx * 1.1) * 0.15
+                seq_data.append([
+                    hrv_z    * ramp + jitter,                  # 0: hrv_rmssd_z
+                    sleep_z  * ramp,                           # 1: sleep_hours_z
+                    deep_offset * ramp,                        # 2: deep_sleep_pct_z
+                    rem_offset  * ramp,                        # 3: rem_sleep_pct_z
+                    symptom_z * 0.3,                           # 4: temp_trough_c_z (proxy)
+                    energy_z * ramp + jitter * 0.5,            # 5: energy_level_z
+                    symptom_z * ramp,                          # 6: symptom_severity_z
+                ])
+
+            res = gru.predict_window(seq_data)
+            elapsed = (time.perf_counter() - start_time) * 1000.0
+
+            return InteractivePredictionResponse(
+                model_name="Cognitive Dynamic Load Scheduler",
+                prediction_label=res["window"],
+                confidence=res["confidence"],
+                probabilities=res["probabilities"],
+                execution_time_ms=round(elapsed, 3),
+                framework="PyTorch GRU"
+            )
+        else:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=f"Unknown model name '{payload.model_name}'",
+            )
+    except Exception as exc:
+        logger.error("Error during interactive prediction: %s", exc)
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Inference failed: {str(exc)}",
         ) from exc

@@ -61,13 +61,31 @@ def make_prediction_df(
     df = pd.DataFrame(np.zeros((1, len(FEATURES_123))), columns=FEATURES_123)
     df["age"] = age
     df["hrv_rmssd"] = hrv
+    # HRV frequency features derived from rmssd
+    df["hrv_hf"] = float(np.clip(hrv * 0.8, 10.0, 80.0))
+    df["hrv_lf"] = float(np.clip(hrv * 0.5, 5.0, 50.0))
+    df["hrv_coverage"] = float(np.clip(hrv / 80.0, 0.3, 1.0))
+    # Resting heart rate inversely correlates with HRV
+    df["rhr_mean"] = float(np.clip(85.0 - hrv * 0.4, 45.0, 90.0))
+    # Sleep features — fully derived from sleep_hours input
     df["sl_overall_score"] = float(np.clip(sleep_hours * 10.0, 0.0, 100.0))
     df["sl_duration_score"] = float(np.clip(sleep_hours * 10.0, 0.0, 100.0))
-    df["sl_deep_sleep_in_minutes"] = float(sleep_hours * 20.0)
-    df["sl_restlessness"] = 10.0
-    df["am_sedentary"] = 800.0
-    df["am_lightly"] = 200.0
-    
+    df["sl_composition_score"] = float(np.clip(sleep_hours * 8.0, 0.0, 80.0))
+    df["sl_revitalization_score"] = float(np.clip(energy * 7.0, 0.0, 70.0))
+    df["sl_deep_sleep_in_minutes"] = float(np.clip(sleep_hours * 18.0, 30.0, 130.0))
+    # Restlessness: high symptom severity → more restless sleep
+    df["sl_restlessness"] = float(np.clip(symptom_severity * 3.0, 2.0, 30.0))
+    # Activity minutes derived from energy
+    df["am_sedentary"] = float(np.clip(1200.0 - energy * 80.0, 400.0, 1200.0))
+    df["am_lightly"] = float(np.clip(energy * 30.0, 50.0, 350.0))
+    df["am_moderately"] = float(np.clip(energy * 10.0, 5.0, 120.0))
+    df["am_very"] = float(np.clip((energy - 3.0) * 5.0, 0.0, 60.0))
+    # Stress score — inversely from energy, boosted by symptoms
+    df["st_stress_score"] = float(np.clip((10.0 - energy) * 5.0 + symptom_severity * 2.0, 5.0, 80.0))
+    df["st_sleep_points"] = float(np.clip(sleep_hours * 6.0, 10.0, 60.0))
+    df["st_responsiveness_points"] = float(np.clip(energy * 4.0, 5.0, 45.0))
+    df["st_exertion_points"] = float(np.clip(energy * 3.0, 2.0, 35.0))
+
     phase_lower = phase.lower()
     if "follicular" in phase_lower:
         df["phase_Follicular"] = 1
@@ -77,14 +95,14 @@ def make_prediction_df(
         df["phase_Menstrual"] = 1
     elif "ovulation" in phase_lower or "ovulatory" in phase_lower:
         df["phase_Fertility"] = 1
-        
+
     if "menstrual" in phase_lower:
         df["flow_volume_Moderate"] = 1
         df["flow_color_Bright Red"] = 1
     else:
         df["flow_volume_Not at all"] = 1
         df["flow_color_Not at all"] = 1
-        
+
     if energy < 3.0:
         df["fatigue_Very High"] = 1
     elif energy < 5.0:
@@ -93,16 +111,29 @@ def make_prediction_df(
         df["fatigue_Moderate"] = 1
     else:
         df["fatigue_Very Low/Little"] = 1
-        
+
     if symptom_severity > 6.0:
         df["cramps_Very High"] = 1
+        df["bloating_Very High"] = 1
+        df["sleepissue_Very High"] = 1
     elif symptom_severity > 3.0:
         df["cramps_Moderate"] = 1
+        df["bloating_Moderate"] = 1
+        df["sleepissue_Moderate"] = 1
     else:
         df["cramps_Not at all"] = 1
-        
-    df["stress_Moderate"] = 1
-    df["moodswing_Not at all"] = 1
+        df["bloating_Not at all"] = 1
+        df["sleepissue_Not at all"] = 1
+
+    if symptom_severity > 5.0:
+        df["stress_Very High"] = 1
+        df["moodswing_High"] = 1
+    elif symptom_severity > 2.0:
+        df["stress_Moderate"] = 1
+        df["moodswing_Moderate"] = 1
+    else:
+        df["stress_Low"] = 1
+        df["moodswing_Not at all"] = 1
     return df
 
 
@@ -146,15 +177,27 @@ class PerimenopausePredictorLGB:
                 "feature_contributions": {fname: 0.0 for fname in PERIMENOPAUSE_FEATURES},
             }
 
-        temp_mean = features.get("temp_trough_mean_6m", 36.5)
         hrv_mean = features.get("hrv_rmssd_mean_6m", 50.0)
         symptom_mean = features.get("symptom_severity_mean_6m", 2.0)
         age_proxy = features.get("age_proxy", 42.0)
+        # Derive sleep_hours and energy from available features
+        hrv_drop = features.get("hrv_drop_pct", 15.0)
+        cycle_std = features.get("cycle_length_std_6m", 2.0)
+        # Estimate sleep quality: higher HRV drop → worse sleep, higher cycle std → poor sleep
+        sleep_hours = float(np.clip(8.0 - hrv_drop * 0.05 - cycle_std * 0.1, 4.0, 10.0))
+        # Estimate energy: inversely from symptom severity and HRV drop
+        energy = float(np.clip(8.0 - symptom_mean * 0.5 - hrv_drop * 0.05, 1.0, 10.0))
+        # Determine phase from temp luteal shift
+        luteal_shift = features.get("temp_luteal_shift_delta", 0.3)
+        phase = "luteal" if luteal_shift > 0.4 else "follicular"
 
         df = make_prediction_df(
             age=age_proxy,
             hrv=hrv_mean,
+            sleep_hours=sleep_hours,
+            energy=energy,
             symptom_severity=symptom_mean,
+            phase=phase,
         )
 
         probs = self.model.predict_proba(df)[0]
